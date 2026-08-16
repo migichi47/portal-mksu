@@ -1,12 +1,10 @@
 import { RiCoinFill, RiFileMarkedFill, RiHotelLine } from "react-icons/ri";
-import { Header } from "../components/Header";
-import { Sidebar } from "../components/Sidebar";
+import { DashboardLayout } from "../components/DashboardLayout";
 
 export function StudentDashboard({ showSidebar, setShowSidebar }) {
   return (
-    <Sidebar showSidebar={showSidebar}>
-      <Header setShowSidebar={setShowSidebar} showSidebar={showSidebar} />
-      <div className="relative top-20 px-15 py-8">
+    <DashboardLayout showSidebar={showSidebar} setShowSidebar={setShowSidebar}>
+      <div className="relative  px-15 py-8">
         <div className="text-primary font-bold text-xs flex justify-between">
           <h1>Dashboard</h1>
           <div>
@@ -88,6 +86,6 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
           </div>
         </div>
       </div>
-    </Sidebar>
+    </DashboardLayout>
   );
 }

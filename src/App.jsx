@@ -6,7 +6,7 @@ import { StudentDashboard } from "./pages/home/StudentDashboard";
 import { useState } from "react";
 
 export default function App() {
-  const [showSidebar, setShowSidebar] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(true);
   return (
     <BrowserRouter>
       <Routes>

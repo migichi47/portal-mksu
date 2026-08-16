@@ -9,17 +9,20 @@ export function Header({ showSidebar, setShowSidebar }) {
   const [showHeader, setShowHeader] = useState(false);
 
   return (
-    <div
-      className={`fixed text-primary flex justify-between items-center h-20 p-2 shadow-md ${showSidebar ? "w-[86%]" : "w-[95%]"}`}
-    >
-      <div className="flex gap-1 items-center font-semibold text-xl">
-        <div
-          className="cursor-pointer"
-          onClick={() => setShowSidebar((prev) => !prev)}
-        >
-          <GiHamburgerMenu />
+    <header className="fixed bg-white z-50 w-full text-primary flex justify-between items-center h-20 p-2 shadow-md">
+      <div className="flex gap-5">
+        <img
+          src="http://portal.mksu.ac.ke/uploads/957beee9-25f3-4685-8bc0-3dc31ab280fc.png"
+          alt=""
+          className="w-12"
+        />
+        <div className="flex gap-1 items-center font-semibold text-xl">
+          <GiHamburgerMenu
+            className="cursor-pointer"
+            onClick={() => setShowSidebar((prev) => !prev)}
+          />
+          <h1>Machakos University</h1>
         </div>
-        <h1 className="hidden sm:block">Machakos University</h1>
       </div>
 
       <div className="flex gap-2 h-full items-center">
@@ -53,6 +56,6 @@ export function Header({ showSidebar, setShowSidebar }) {
           </li>
         </ul>
       )}
-    </div>
+    </header>
   );
 }
