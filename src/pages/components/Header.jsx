@@ -2,8 +2,10 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import { MdOutlineNotificationsNone } from "react-icons/md";
 import { CiUser } from "react-icons/ci";
 import { IoMdArrowDropdown, IoMdLogOut } from "react-icons/io";
+import { useState } from "react";
 
 export function Header() {
+  const [showHeader, setShowHeader] = useState(false);
   return (
     <div className="fixed text-primary flex justify-between items-center h-20 w-full p-2 shadow-md">
       <div className="flex gap-5">
@@ -25,7 +27,10 @@ export function Header() {
             0
           </span>
         </div>
-        <div className="flex border-l border-black/30 pl-2 items-center group cursor-pointer">
+        <div
+          className="flex border-l border-black/30 pl-2 items-center group cursor-pointer"
+          onClick={() => setShowHeader((prev) => !prev)}
+        >
           <CiUser className="text-black/30 text-2xl mr-2 group-hover:bg-black/30 duration-200 rounded-full" />
           <span className="group-hover:scale-110">Hi, Kimani</span>
           <span>
@@ -34,14 +39,16 @@ export function Header() {
         </div>
       </div>
 
-      <ul className="absolute right-2 rounded-sm top-15 bg-white border border-black/30 text-black/80 py-2 px-4 shadow-lg">
-        <li className="flex gap-1 items-center">
-          <CiUser /> Profile
-        </li>
-        <li className="flex gap-1 items-center">
-          <IoMdLogOut /> Logout
-        </li>
-      </ul>
+      {showHeader && (
+        <ul className="absolute space-y-2 right-2 rounded-sm top-15 bg-white border border-black/30 text-black/80 py-2 px-4 shadow-lg [&>li]:cursor-pointer [&>li]:hover:text-primary">
+          <li className="flex gap-1 items-center">
+            <CiUser /> Profile
+          </li>
+          <li className="flex gap-1 items-center">
+            <IoMdLogOut /> Logout
+          </li>
+        </ul>
+      )}
     </div>
   );
 }
