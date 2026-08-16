@@ -6,3 +6,7 @@
   --color-secondary: #e3262c;
   --color-tab: #f0a61f;
 }
+
+body {
+  font-family: "Poppins", sans-serif;
+}

@@ -9,10 +9,9 @@ export function LoginPage() {
         <img
           src="http://portal.mksu.ac.ke/uploads/d43faab3-a112-42cb-8375-3186da5c10a2.png?v=HNyhge_cT7bMssJGTooWoZTUB7VN_LMwsr79ZssMVLc"
           alt="mksu logo"
-          className=""
-          width={100}
+          className="w-25"
         />
-        <h1 className="text-primary">Hi, welcome back</h1>
+        <h1 className="text-primary font-bold text-4xl">Hi, welcome back</h1>
         <p>Please fill in your details to log in</p>
         <div>
           <h2>Username</h2>
