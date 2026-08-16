@@ -6,7 +6,7 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
   return (
     <div className="relative flex">
       <Sidebar showSidebar={showSidebar} />
-      <div className="">
+      <div>
         <Header setShowSidebar={setShowSidebar} />
         <div className="relative top-30 left-15">
           <div>
