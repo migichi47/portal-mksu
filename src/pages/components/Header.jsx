@@ -5,20 +5,13 @@ import { IoMdArrowDropdown, IoMdLogOut } from "react-icons/io";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-export function Header() {
+export function Header({ setShowSidebar }) {
   const [showHeader, setShowHeader] = useState(false);
   return (
     <div className="fixed text-primary flex justify-between items-center h-20 w-full p-2 shadow-md">
-      <div className="flex gap-5">
-        <img
-          src="http://portal.mksu.ac.ke/uploads/957beee9-25f3-4685-8bc0-3dc31ab280fc.png"
-          alt=""
-          className="w-12"
-        />
-        <div className="flex gap-1 items-center font-semibold text-xl">
-          <GiHamburgerMenu />
-          <h1>Machakos University</h1>
-        </div>
+      <div className="flex gap-1 items-center font-semibold text-xl">
+        <GiHamburgerMenu onClick={() => setShowSidebar((prev) => !prev)} />
+        <h1>Machakos University</h1>
       </div>
 
       <div className="flex gap-2 h-full items-center">
