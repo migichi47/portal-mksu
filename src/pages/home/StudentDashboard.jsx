@@ -5,9 +5,9 @@ import { Sidebar } from "../components/Sidebar";
 export function StudentDashboard({ showSidebar, setShowSidebar }) {
   return (
     <Sidebar showSidebar={showSidebar}>
-      <Header setShowSidebar={setShowSidebar} />
-      <div className="relative top-30 left-15">
-        <div>
+      <Header setShowSidebar={setShowSidebar} showSidebar={showSidebar} />
+      <div className="relative top-20 px-15 py-8">
+        <div className="text-primary font-bold text-xs flex justify-between">
           <h1>Dashboard</h1>
           <div>
             <span>Finance</span>
