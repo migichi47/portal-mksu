@@ -13,12 +13,14 @@ import {
   RiQuestionLine,
   RiCustomerService2Fill,
 } from "react-icons/ri";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { FaAngleRight } from "react-icons/fa6";
 import { useState } from "react";
 
 export function Sidebar({ showSidebar }) {
   const [openMenu, setOpenMenu] = useState("");
+  const location = useLocation();
+  const socialsActive = location.pathname.startsWith("/Socials");
 
   return (
     <aside
@@ -28,7 +30,7 @@ export function Sidebar({ showSidebar }) {
         <NavLink
           to={"/Home/StudentDashboard"}
           className={({ isActive }) =>
-            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+            isActive ? "bg-secondary/90 border-l-tab" : ""
           }
         >
           <span>
@@ -38,8 +40,7 @@ export function Sidebar({ showSidebar }) {
         </NavLink>
         <NavLink
           to={""}
-          className={`${({ isActive }) =>
-            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
+          className={`${socialsActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
           onClick={() => {
             openMenu === "socials" ? setOpenMenu(null) : setOpenMenu("socials");
           }}
@@ -59,9 +60,11 @@ export function Sidebar({ showSidebar }) {
           )}
         </NavLink>
         {openMenu === "socials" && (
-          <div className="pl-10 [&>div]:py-1.5 [&>div]:cursor-pointer [&>div]:hover:text-[15px] bg-red-700/70">
-            <div className="">News</div>
-            <div>Events</div>
+          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-[15px] bg-red-700/70">
+            <Link className="" to={"/Socials/Events"}>
+              News
+            </Link>
+            <Link>Events</Link>
           </div>
         )}
         <NavLink

@@ -1,9 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useState } from "react";
 
 import { LoginPage } from "./pages/auth/LoginPage";
 import { SignUp } from "./pages/auth/SignUp";
 import { StudentDashboard } from "./pages/home/StudentDashboard";
-import { useState } from "react";
+import { News } from "./pages/socials/News";
 
 export default function App() {
   const [showSidebar, setShowSidebar] = useState(true);
@@ -11,7 +12,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LoginPage />} />
-        <Route path="/Account/Register" element={<SignUp />}></Route>
+        <Route path="/Account/Register" element={<SignUp />} />
         <Route
           path="/Home/StudentDashboard"
           element={
@@ -20,7 +21,16 @@ export default function App() {
               setShowSidebar={setShowSidebar}
             />
           }
-        ></Route>
+        />
+        <Route
+          path="/Socials/Events"
+          element={
+            <News
+              showSidebar={showSidebar}
+              setShowSidebar={setShowSidebar}
+            />
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
