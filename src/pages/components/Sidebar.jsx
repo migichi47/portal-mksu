@@ -13,95 +13,158 @@ import {
   RiQuestionLine,
   RiCustomerService2Fill,
 } from "react-icons/ri";
+import { NavLink } from "react-router-dom";
 
 export function Sidebar({ showSidebar }) {
   return (
-    <aside className={`fixed text-white top-15 bg-primary h-[calc(100ch-5rem)] ${showSidebar ? "w-55" : "w-15"} z-40`}>
+    <aside
+      className={`fixed text-white top-15 bg-primary h-[calc(100ch-5rem)] ${showSidebar ? "w-55" : "w-15"} z-40`}
+    >
       <div className="flex flex-col mt-2 mb-5 [&>a]:relative [&>a]:cursor-pointer [&>a]:hover:bg-secondary/90 [&>a]:py-1.5 text-sm [&>a]:border-b [&>a]:hover:border-l-tab [&>a]:border-l-primary [&>a]:border-l-4 [&>a]:border-white/10 [&>a]:[&>span]:text-lg [&>a]:flex [&>a]:gap-2 [&>a]:pl-3">
-        <a>
+        <NavLink
+          to={"/Home/StudentDashboard"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <MdOutlineDashboard />
           </span>
           {showSidebar && <p>Dashboard</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Social/news"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiGlobalLine />
           </span>
           {showSidebar && <p>Socials</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Message"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiMessage2Line />
           </span>
           {showSidebar && <p>Message</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Admission/Reporting"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiGovernmentFill />
           </span>
           {showSidebar && <p>Admission</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Academic/Schedule"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiBookOpenLine />
           </span>
           {showSidebar && <p>Academic</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Repository"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiFolderOpenLine />
           </span>
           {showSidebar && <p>Repositories</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/financials"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiBankLine />
           </span>
           {showSidebar && <p>Financials</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Timetable"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiCalendarLine />
           </span>
           {showSidebar && <p>Timetable</p>}
-        </a>
-        <a>
-          <span>
-            <RiBankLine />
-          </span>
-          {showSidebar && <p>Financials</p>}
-        </a>
-        <a>
+        </NavLink>
+
+        <NavLink
+          to={"/onlinesurvey/OnlineSurvey"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiClipboardLine />
           </span>
           {showSidebar && <p>Online Survey</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Evaluation/Evaluation"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiQuestionFill />
           </span>
           {showSidebar && <p>Evaluations</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/Complaints"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiFeedbackLine />
           </span>
           {showSidebar && <p>Complaints</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/FAQs"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiQuestionLine />
           </span>
           {showSidebar && <p>FAQs</p>}
-        </a>
-        <a>
+        </NavLink>
+        <NavLink
+          to={"/VirtualAssistant"}
+          className={({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
+          }
+        >
           <span>
             <RiCustomerService2Fill />
           </span>
           {showSidebar && <p>Virtual assistant</p>}
-        </a>
+        </NavLink>
       </div>
       <p className="text-[10px] text-center">
         ©2026 - ABNO Softwares International
