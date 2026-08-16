@@ -5,11 +5,11 @@ import { IoEyeOutline } from "react-icons/io5";
 export function LoginPage() {
   const [viewPassword, setViewPassword] = useState(false);
   return (
-    <div className="flex h-screen">
+    <div className="flex h-screen flex-col sm:flex-row">
       <img
         src="http://portal.mksu.ac.ke/uploads/ee3b8b87-92fb-4e7f-934d-526732fb6217.png?v=503s4oSvUjTqdRxFR5WG7vNWKkXGdWScQ56unzpq0Dg"
         alt=""
-        className="w-[50%] object-cover "
+        className="sm:w-[50%] object-cover min-h-screen"
       />
       <div className="space-y-4 sm:w-[50%] flex flex-col justify-center items-center">
         <img
