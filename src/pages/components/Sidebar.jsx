@@ -62,11 +62,11 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           )}
         </NavLink>
         {openMenu === "socials" && showSidebar ? (
-          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-[15px] bg-red-700/70">
-            <Link className="" to={"/Socials/Events"}>
+          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-sm bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
+            <Link className="" to={"/Socials/news"}>
               News
             </Link>
-            <Link>Events</Link>
+            <Link to={"/Socials/Events"}>Events</Link>
           </div>
         ) : (
           ""

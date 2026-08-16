@@ -5,6 +5,7 @@ import { LoginPage } from "./pages/auth/LoginPage";
 import { SignUp } from "./pages/auth/SignUp";
 import { StudentDashboard } from "./pages/home/StudentDashboard";
 import { News } from "./pages/socials/News";
+import { Events } from "./pages/socials/Events";
 
 export default function App() {
   const [showSidebar, setShowSidebar] = useState(true);
@@ -23,9 +24,18 @@ export default function App() {
           }
         />
         <Route
-          path="/Socials/Events"
+          path="/Socials/news"
           element={
             <News
+              showSidebar={showSidebar}
+              setShowSidebar={setShowSidebar}
+            />
+          }
+        />
+        <Route
+          path="/Socials/Events"
+          element={
+            <Events
               showSidebar={showSidebar}
               setShowSidebar={setShowSidebar}
             />
