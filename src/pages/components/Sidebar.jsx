@@ -38,6 +38,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           </span>
           {showSidebar && <p>Dashboard</p>}
         </NavLink>
+
         <NavLink
           to={""}
           className={`${socialsActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
@@ -63,14 +64,13 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
         </NavLink>
         {openMenu === "socials" && showSidebar ? (
           <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-sm bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
-            <Link className="" to={"/Socials/news"}>
-              News
-            </Link>
+            <Link to={"/Socials/news"}>News</Link>
             <Link to={"/Socials/Events"}>Events</Link>
           </div>
         ) : (
           ""
         )}
+
         <NavLink
           to={"/Message"}
           className={({ isActive }) =>
@@ -82,17 +82,36 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           </span>
           {showSidebar && <p>Message</p>}
         </NavLink>
+
         <NavLink
-          to={"/Admission/Reporting"}
+          to={""}
           className={({ isActive }) =>
             isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
           }
+          onClick={() => {
+            openMenu === "admission"
+              ? setOpenMenu(null)
+              : setOpenMenu("admission");
+            setShowSidebar(true);
+            setOpenMenu("admission");
+          }}
         >
           <span>
             <RiGovernmentFill />
           </span>
           {showSidebar && <p>Admission</p>}
         </NavLink>
+        {openMenu === "admission" && showSidebar ? (
+          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-sm bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
+            <Link to={"/Socials/news"}>Reporting</Link>
+            <Link to={"/Socials/Events"}>Hostel Booking</Link>
+            <Link to={"/Socials/Events"}>Clearance</Link>
+            <Link to={"/Socials/Events"}>Deferment</Link>
+          </div>
+        ) : (
+          ""
+        )}
+
         <NavLink
           to={"/Academic/Schedule"}
           className={({ isActive }) =>
