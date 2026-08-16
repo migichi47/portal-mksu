@@ -9,14 +9,16 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
           <h1>Dashboard</h1>
           <div className="flex justify-between">
             <span>Finance</span>
-            <span className="cursor-pointer hover:text-blue-600/90">View Statement</span>
+            <span className="cursor-pointer hover:text-blue-600/90">
+              View Statement
+            </span>
           </div>
         </div>
 
         {/* sections */}
         <div className="sm:grid grid-cols-[70%_30%] gap-5 space-y-5">
           <div className="space-y-5">
-            <section className="shadow-[1px_1px_5px_0px_rgba(0,0,0,0.2)] flex flex-col sm:flex-row py-10 rounded-sm gap-4 items-center px-6">
+            <section className="section-shadow flex flex-col sm:flex-row py-10 rounded-sm gap-4 items-center px-6">
               <div className="space-y-4">
                 <h2 className="text-primary font-bold text-xl">
                   Welcome back, Kimani
@@ -38,7 +40,7 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
                 <span className="font-semibold">Current Registered Units</span>
                 <span>View All</span>
               </div>
-              <section className="shadow-[1px_1px_5px_0px_rgba(0,0,0,0.2)] flex h-65 rounded-sm flex-col text-xs border border-black/20">
+              <section className="section-shadow flex h-65 rounded-sm flex-col text-xs border border-black/20">
                 <div className="flex w-full justify-between bg-bl px-2 border-b border-black/20 bg-black/5 h-10">
                   <span>Unit Name</span>
                   <span>Unit Code</span>
@@ -60,7 +62,7 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
             </section>
           </div>
 
-          <div className="flex flex-col gap-5 [&>section]:rounded-sm [&>section]:shadow-[1px_1px_5px_0px_rgba(0,0,0,0.2)]">
+          <div className="flex flex-col gap-5 [&>section]:rounded-sm [&>section]:section-shadow">
             <section className="bg-[rgb(13,110,253)] text-white flex justify-center py-10 gap-5 px-4">
               <div className="text-5xl">
                 <RiCoinFill />

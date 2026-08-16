@@ -6,7 +6,7 @@ export function News(showSidebar, setShowSidebar) {
     <DashboardLayout showSidebar={showSidebar} setShowSidebar={setShowSidebar}>
       <div className="px-5 py-2 space-y-2">
         <h1 className="text-primary font-semibold">News</h1>
-        <div>
+        <div className="section-shadow">
           <div>
             <input type="text" placeholder="search" />
             <span>
