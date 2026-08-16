@@ -84,9 +84,12 @@ export function SignUp() {
               </div>
             </div>
           </div>
-          <button className="bg-primary text-white font-semibold py-2 cursor-pointer hover:scale-98 hover:shadow-2xl duration-100">
+          <Link
+            to={"/"}
+            className="bg-primary text-white font-semibold py-2 cursor-pointer flex justify-center hover:scale-98 hover:shadow-2xl duration-100"
+          >
             Submit
-          </button>
+          </Link>
         </div>
 
         <p className="text-sm font-semibold">

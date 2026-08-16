@@ -62,9 +62,12 @@ export function LoginPage() {
               Forgot Password?
             </p>
           </div>
-          <button className="bg-primary text-white font-semibold py-2 cursor-pointer hover:scale-98 hover:shadow-2xl duration-100">
+          <Link
+            to={"/Home/StudentDashboard"}
+            className="bg-primary flex justify-center text-white font-semibold py-2 cursor-pointer hover:scale-98 hover:shadow-2xl duration-100"
+          >
             Sign In
-          </button>
+          </Link>
         </div>
 
         <p className="text-sm font-semibold">

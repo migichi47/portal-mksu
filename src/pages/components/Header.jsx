@@ -3,6 +3,7 @@ import { MdOutlineNotificationsNone } from "react-icons/md";
 import { CiUser } from "react-icons/ci";
 import { IoMdArrowDropdown, IoMdLogOut } from "react-icons/io";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export function Header() {
   const [showHeader, setShowHeader] = useState(false);
@@ -44,8 +45,10 @@ export function Header() {
           <li className="flex gap-1 items-center">
             <CiUser /> Profile
           </li>
-          <li className="flex gap-1 items-center">
-            <IoMdLogOut /> Logout
+          <li>
+            <Link className="flex gap-1 items-center" to={"/"}>
+              <IoMdLogOut /> Logout
+            </Link>
           </li>
         </ul>
       )}
