@@ -7,7 +7,7 @@ export function DashboardLayout({ showSidebar, setShowSidebar, children }) {
       <Header setShowSidebar={setShowSidebar} showSidebar={showSidebar} />
       <div className="flex">
         <Sidebar showSidebar={showSidebar} />
-        <main className={`${showSidebar ? "ml-55" : "ml-15"} flex-1 mt-20`}>
+        <main className={`${showSidebar ? "ml-55" : "ml-15"} flex-1 mt-15`}>
           {children}
         </main>
       </div>

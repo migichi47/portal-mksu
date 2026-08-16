@@ -5,11 +5,11 @@ import { IoMdArrowDropdown, IoMdLogOut } from "react-icons/io";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-export function Header({ showSidebar, setShowSidebar }) {
+export function Header({setShowSidebar }) {
   const [showHeader, setShowHeader] = useState(false);
 
   return (
-    <header className="fixed bg-white z-50 w-full text-primary flex justify-between items-center h-20 p-2 shadow-md">
+    <header className="fixed bg-white z-50 w-full text-primary flex justify-between items-center h-15 p-2 shadow-md">
       <div className="flex gap-5">
         <img
           src="http://portal.mksu.ac.ke/uploads/957beee9-25f3-4685-8bc0-3dc31ab280fc.png"
