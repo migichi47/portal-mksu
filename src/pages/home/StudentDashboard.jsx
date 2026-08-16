@@ -63,7 +63,7 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
           </div>
 
           <div className="flex flex-col gap-5 [&>section]:rounded-sm [&>section]:section-shadow">
-            <section className="bg-[rgb(13,110,253)] text-white flex justify-center py-10 gap-5 px-4">
+            <section className="bg-[rgb(13,110,253)] text-white flex justify-center py-10 gap-5 px-4 section-shadow">
               <div className="text-5xl">
                 <RiCoinFill />
               </div>
@@ -74,7 +74,7 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
               </div>
             </section>
 
-            <section className="bg-primary text-white flex justify-center py-10 gap-5 px-4">
+            <section className="bg-primary text-white flex justify-center py-10 gap-5 px-4 section-shadow">
               <div className="text-5xl">
                 <RiFileMarkedFill />
               </div>
@@ -93,7 +93,7 @@ export function StudentDashboard({ showSidebar, setShowSidebar }) {
               </div>
             </section>
 
-            <section className="text-primary font-bold text-xl px-2 space-y-10 h-50 py-5">
+            <section className="text-primary font-bold text-xl px-2 space-y-10 h-50 py-5 section-shadow">
               <div>Hostel Info</div>
               <div>
                 <RiHotelLine className="text-5xl" />
