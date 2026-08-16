@@ -10,7 +10,7 @@ export function Header({ setShowSidebar }) {
   return (
     <div className="fixed text-primary flex justify-between items-center h-20 w-full p-2 shadow-md">
       <div className="flex gap-1 items-center font-semibold text-xl">
-        <GiHamburgerMenu onClick={() => setShowSidebar((prev) => !prev)} />
+        <GiHamburgerMenu className="cursor-pointer" onClick={() => setShowSidebar((prev) => !prev)} />
         <h1>Machakos University</h1>
       </div>
 
