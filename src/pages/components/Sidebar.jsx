@@ -17,7 +17,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { FaAngleRight } from "react-icons/fa6";
 import { useState } from "react";
 
-export function Sidebar({ showSidebar }) {
+export function Sidebar({ showSidebar, setShowSidebar }) {
   const [openMenu, setOpenMenu] = useState("");
   const location = useLocation();
   const socialsActive = location.pathname.startsWith("/Socials");
@@ -43,6 +43,8 @@ export function Sidebar({ showSidebar }) {
           className={`${socialsActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
           onClick={() => {
             openMenu === "socials" ? setOpenMenu(null) : setOpenMenu("socials");
+            setShowSidebar(true);
+            setOpenMenu("socials");
           }}
         >
           <span>
@@ -59,13 +61,15 @@ export function Sidebar({ showSidebar }) {
             </>
           )}
         </NavLink>
-        {openMenu === "socials" && (
+        {openMenu === "socials" && showSidebar ? (
           <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-[15px] bg-red-700/70">
             <Link className="" to={"/Socials/Events"}>
               News
             </Link>
             <Link>Events</Link>
           </div>
+        ) : (
+          ""
         )}
         <NavLink
           to={"/Message"}

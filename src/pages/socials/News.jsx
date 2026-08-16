@@ -2,14 +2,15 @@ import { CiSearch } from "react-icons/ci";
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useState } from "react";
 
-export function News(showSidebar, setShowSidebar) {
+export function News({ showSidebar, setShowSidebar }) {
   const [search, setSearch] = useState("");
+
   return (
     <DashboardLayout showSidebar={showSidebar} setShowSidebar={setShowSidebar}>
-      <div className="px-8 py-3 space-y-3">
-        <h1 className="text-primary font-semibold">News</h1>
-        <div className="section-shadow relative p-6">
-          <div className="border border-black/20 absolute right-6 group w-30 focus-within:outline-2 focus-within:outline-primary/50 py-1">
+      <div className="px-8 py-4 space-y-3">
+        <h1 className="text-primary text-xl">News</h1>
+        <div className="section-shadow relative h-70 pt-6 flex justify-center flex-col items-center space-y-8">
+          <div className="border border-black/20 absolute top-4 right-6 group w-30 focus-within:outline-2 focus-within:outline-primary/50 py-1">
             <input
               id="input"
               type="text"
@@ -26,9 +27,12 @@ export function News(showSidebar, setShowSidebar) {
           <img
             src="http://portal.mksu.ac.ke/assets/images/empty-box.png"
             alt=""
+            className="w-30"
           />
-          <h2>No News</h2>
-          <p>No news found</p>
+          <div className="text-center space-y-2">
+            <h2 className="text-primary text-xl font-semibold">No News</h2>
+            <p className="font-light text-xs">No news found</p>
+          </div>
         </div>
       </div>
     </DashboardLayout>
