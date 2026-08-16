@@ -14,8 +14,12 @@ import {
   RiCustomerService2Fill,
 } from "react-icons/ri";
 import { NavLink } from "react-router-dom";
+import { FaAngleRight } from "react-icons/fa6";
+import { useState } from "react";
 
 export function Sidebar({ showSidebar }) {
+  const [openMenu, setOpenMenu] = useState("");
+
   return (
     <aside
       className={`fixed text-white top-15 bg-primary h-[calc(100ch-5rem)] ${showSidebar ? "w-55" : "w-15"} z-40`}
@@ -33,16 +37,33 @@ export function Sidebar({ showSidebar }) {
           {showSidebar && <p>Dashboard</p>}
         </NavLink>
         <NavLink
-          to={"/Social/news"}
-          className={({ isActive }) =>
-            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
-          }
+          to={""}
+          className={`${({ isActive }) =>
+            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
+          onClick={() => {
+            openMenu === "socials" ? setOpenMenu(null) : setOpenMenu("socials");
+          }}
         >
           <span>
             <RiGlobalLine />
           </span>
-          {showSidebar && <p>Socials</p>}
+          {showSidebar && (
+            <>
+              <p>Socials</p>
+              <span>
+                <FaAngleRight
+                  className={`text-xs absolute right-4 top-2 group-hover:rotate-90 ${openMenu === "socials" && "rotate-90"} transition-transform duration-100`}
+                />
+              </span>
+            </>
+          )}
         </NavLink>
+        {openMenu === "socials" && (
+          <div className="pl-10 [&>div]:py-1.5 [&>div]:cursor-pointer [&>div]:hover:text-[15px] bg-red-700/70">
+            <div className="">News</div>
+            <div>Events</div>
+          </div>
+        )}
         <NavLink
           to={"/Message"}
           className={({ isActive }) =>
