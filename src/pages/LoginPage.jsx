@@ -2,26 +2,19 @@ import { useState } from "react";
 import { BiHide } from "react-icons/bi";
 import { IoEyeOutline } from "react-icons/io5";
 
+import { AuthLayout } from "./AuthLayout";
+import { Link } from "react-router-dom";
+
 export function LoginPage() {
   const [viewPassword, setViewPassword] = useState(false);
+
   return (
-    <div className="flex h-screen flex-col sm:flex-row">
-      <img
-        src="http://portal.mksu.ac.ke/uploads/ee3b8b87-92fb-4e7f-934d-526732fb6217.png?v=503s4oSvUjTqdRxFR5WG7vNWKkXGdWScQ56unzpq0Dg"
-        alt=""
-        className="sm:w-[50%] object-cover min-h-screen"
-      />
-      <div className="space-y-4 sm:w-[50%] flex flex-col justify-center items-center">
-        <img
-          src="http://portal.mksu.ac.ke/uploads/d43faab3-a112-42cb-8375-3186da5c10a2.png?v=HNyhge_cT7bMssJGTooWoZTUB7VN_LMwsr79ZssMVLc"
-          alt="mksu logo"
-          className="w-25"
-        />
-        <h1 className="text-primary font-bold text-4xl">Hi, welcome back</h1>
+    <AuthLayout>
+      <div className="space-y-4 w-full flex flex-col items-center">
         <p className="text-sm font-semibold ">
           Please fill in your details to log in
         </p>
-        <div className="bg-white shadow-[0_4px_10px_2px_rgba(0,0,0,0.2)] space-y-3 p-8 text-sm flex flex-col w-[68%] rounded-sm">
+        <div className="bg-white shadow-[0_4px_10px_2px_rgba(0,0,0,0.2)] space-y-3 p-8 text-sm flex flex-col rounded-sm w-full">
           <div className="flex flex-col gap-3">
             <label className="font-semibold">Username</label>
             <input
@@ -73,16 +66,17 @@ export function LoginPage() {
             Sign In
           </button>
         </div>
+
         <p className="text-sm font-semibold">
           <span className="">Don't have an account ?</span>
-          <span className="text-primary ml-1 cursor-pointer hover:underline">
+          <Link
+            className="text-primary ml-1 cursor-pointer hover:underline"
+            to={"/Account/Register"}
+          >
             Sign Up
-          </span>
+          </Link>
         </p>
-        <div className="text-xs font-semibold text-primary">
-          Copyright © 2026- ABNO Softwares International
-        </div>
       </div>
-    </div>
+    </AuthLayout>
   );
 }
