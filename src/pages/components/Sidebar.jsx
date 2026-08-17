@@ -13,15 +13,14 @@ import {
   RiQuestionLine,
   RiCustomerService2Fill,
 } from "react-icons/ri";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FaAngleRight } from "react-icons/fa6";
 import { useState } from "react";
 
+import { DropdownLink } from "../../utils/DropdownLink";
+
 export function Sidebar({ showSidebar, setShowSidebar }) {
   const [openMenu, setOpenMenu] = useState("");
-  const location = useLocation();
-  const socialsActive = location.pathname.startsWith("/Socials");
-  const admissionActive = location.pathname.startsWith("/Admission");
 
   return (
     <aside
@@ -40,37 +39,18 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           {showSidebar && <p>Dashboard</p>}
         </NavLink>
 
-        <NavLink
-          to={""}
-          className={`${socialsActive || openMenu === "socials" ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
-          onClick={() => {
-            openMenu === "socials" ? setOpenMenu(null) : setOpenMenu("socials");
-            setShowSidebar(true);
-            setOpenMenu("socials");
-          }}
-        >
-          <span>
-            <RiGlobalLine />
-          </span>
-          {showSidebar && (
-            <>
-              <p>Socials</p>
-              <span>
-                <FaAngleRight
-                  className={`text-xs absolute right-4 top-2 group-hover:rotate-90 ${openMenu === "socials" && "rotate-90"} transition-transform duration-100`}
-                />
-              </span>
-            </>
-          )}
-        </NavLink>
-        {openMenu === "socials" && showSidebar ? (
-          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:font-normal bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
-            <Link to={"/Socials/news"}>News</Link>
-            <Link to={"/Socials/Events"}>Events</Link>
-          </div>
-        ) : (
-          ""
-        )}
+        <DropdownLink
+          openMenu={openMenu}
+          setOpenMenu={setOpenMenu}
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+          LinkName={"Socials"}
+          links={[
+            { name: "News", to: "/Socials/news" },
+            { name: "Events", to: "/Socials/Events" },
+            
+          ]}
+        />
 
         <NavLink
           to={"/Message"}
@@ -84,41 +64,20 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           {showSidebar && <p>Message</p>}
         </NavLink>
 
-        <NavLink
-          to={""}
-          className={`${openMenu === "admission" || admissionActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
-          onClick={() => {
-            openMenu === "admission"
-              ? setOpenMenu(null)
-              : setOpenMenu("admission");
-            setShowSidebar(true);
-            setOpenMenu("admission");
-          }}
-        >
-          <span>
-            <RiGovernmentFill />
-          </span>
-          {showSidebar && (
-            <>
-              <p>Admission</p>{" "}
-              <span>
-                <FaAngleRight
-                  className={`text-xs absolute right-4 top-2 group-hover:rotate-90 ${openMenu === "admission" && "rotate-90"} transition-transform duration-100`}
-                />
-              </span>
-            </>
-          )}
-        </NavLink>
-        {openMenu === "admission" && showSidebar ? (
-          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight [&>a]:hover:font-normal">
-            <Link to={"/Admission/Reporting"}>Reporting</Link>
-            <Link to={"/Admission/Hostelbooking"}>Hostel Booking</Link>
-            <Link to={"/Admission/Clearance"}>Clearance</Link>
-            <Link to={"/Admission/Deferment"}>Deferment</Link>
-          </div>
-        ) : (
-          ""
-        )}
+        {/* dummy link */}
+        <DropdownLink
+          openMenu={openMenu}
+          setOpenMenu={setOpenMenu}
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+          LinkName={"Admission"}
+          links={[
+            { name: "Reporting", to: "/Admission/Reporting" },
+            { name: "Hostel Booking", to: "/Admission/Hostelbooking" },
+            { name: "Clearance", to: "/Admission/Clearance" },
+            { name: "Deferment", to: "/Admission/Deferment" },
+          ]}
+        />
 
         <NavLink
           to={"/Academic/Schedule"}
@@ -131,6 +90,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           </span>
           {showSidebar && <p>Academic</p>}
         </NavLink>
+        
         <NavLink
           to={"/Repository"}
           className={({ isActive }) =>
