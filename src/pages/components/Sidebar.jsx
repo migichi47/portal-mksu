@@ -21,6 +21,8 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
   const [openMenu, setOpenMenu] = useState("");
   const location = useLocation();
   const socialsActive = location.pathname.startsWith("/Socials");
+  const admissionActive = location.pathname.startsWith("/Admission")
+  console.log(openMenu);
 
   return (
     <aside
@@ -63,7 +65,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           )}
         </NavLink>
         {openMenu === "socials" && showSidebar ? (
-          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-sm bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
+          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:font-normal bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
             <Link to={"/Socials/news"}>News</Link>
             <Link to={"/Socials/Events"}>Events</Link>
           </div>
@@ -85,9 +87,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
 
         <NavLink
           to={""}
-          className={({ isActive }) =>
-            isActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""
-          }
+          className={`${admissionActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
           onClick={() => {
             openMenu === "admission"
               ? setOpenMenu(null)
@@ -103,10 +103,10 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
         </NavLink>
         {openMenu === "admission" && showSidebar ? (
           <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-sm bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
-            <Link to={"/Socials/news"}>Reporting</Link>
-            <Link to={"/Socials/Events"}>Hostel Booking</Link>
-            <Link to={"/Socials/Events"}>Clearance</Link>
-            <Link to={"/Socials/Events"}>Deferment</Link>
+            <Link to={"/Admission/Reporting"}>Reporting</Link>
+            <Link to={"/Admission/Hostelbooking"}>Hostel Booking</Link>
+            <Link to={"/Admission/Clearance"}>Clearance</Link>
+            <Link to={"/Admission/Deferment"}>Deferment</Link>
           </div>
         ) : (
           ""
