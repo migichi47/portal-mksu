@@ -21,7 +21,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
   const [openMenu, setOpenMenu] = useState("");
   const location = useLocation();
   const socialsActive = location.pathname.startsWith("/Socials");
-  const admissionActive = location.pathname.startsWith("/Admission")
+  const admissionActive = location.pathname.startsWith("/Admission");
   console.log(openMenu);
 
   return (
@@ -99,10 +99,19 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           <span>
             <RiGovernmentFill />
           </span>
-          {showSidebar && <p>Admission</p>}
+          {showSidebar && (
+            <>
+              <p>Admission</p>{" "}
+              <span>
+                <FaAngleRight
+                  className={`text-xs absolute right-4 top-2 group-hover:rotate-90 ${openMenu === "admission" && "rotate-90"} transition-transform duration-100`}
+                />
+              </span>
+            </>
+          )}
         </NavLink>
         {openMenu === "admission" && showSidebar ? (
-          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer [&>a]:hover:text-sm bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight">
+          <div className="pl-10 [&>a]:py-1.5 flex flex-col [&>a]:cursor-pointer bg-red-700/70 [&>a]:text-xs [&>a]:font-extralight [&>a]:hover:font-normal">
             <Link to={"/Admission/Reporting"}>Reporting</Link>
             <Link to={"/Admission/Hostelbooking"}>Hostel Booking</Link>
             <Link to={"/Admission/Clearance"}>Clearance</Link>
