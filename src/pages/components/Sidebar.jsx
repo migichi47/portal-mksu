@@ -22,7 +22,6 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
   const location = useLocation();
   const socialsActive = location.pathname.startsWith("/Socials");
   const admissionActive = location.pathname.startsWith("/Admission");
-  console.log(openMenu);
 
   return (
     <aside
@@ -43,7 +42,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
 
         <NavLink
           to={""}
-          className={`${socialsActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
+          className={`${socialsActive || openMenu === "socials" ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
           onClick={() => {
             openMenu === "socials" ? setOpenMenu(null) : setOpenMenu("socials");
             setShowSidebar(true);
@@ -87,7 +86,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
 
         <NavLink
           to={""}
-          className={`${admissionActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
+          className={`${openMenu === "admission" || admissionActive ? "bg-secondary/90 border-l-4 border-l-tab" : ""} group`}
           onClick={() => {
             openMenu === "admission"
               ? setOpenMenu(null)
