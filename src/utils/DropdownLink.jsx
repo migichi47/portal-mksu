@@ -9,6 +9,7 @@ export function DropdownLink({
   setShowSidebar,
   LinkName,
   links,
+  icon,
 }) {
   const location = useLocation();
 
@@ -22,9 +23,7 @@ export function DropdownLink({
           setShowSidebar(true);
         }}
       >
-        <span className="text-lg">
-          <RiGovernmentFill />
-        </span>
+        <span className="text-lg">{icon}</span>
         {showSidebar && (
           <>
             <p>{LinkName}</p>

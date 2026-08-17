@@ -13,8 +13,7 @@ import {
   RiQuestionLine,
   RiCustomerService2Fill,
 } from "react-icons/ri";
-import { Link, NavLink } from "react-router-dom";
-import { FaAngleRight } from "react-icons/fa6";
+import { NavLink } from "react-router-dom";
 import { useState } from "react";
 
 import { DropdownLink } from "../../utils/DropdownLink";
@@ -24,7 +23,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
 
   return (
     <aside
-      className={`fixed text-white top-15 bg-primary h-[calc(100ch-5rem)] ${showSidebar ? "w-55" : "w-15"} z-40`}
+      className={`fixed text-white top-15 bg-primary h-[calc(100ch-5rem)] ${showSidebar ? "w-48" : "w-15"} z-40`}
     >
       <div className="flex flex-col mt-2 mb-5 [&>a]:relative [&>a]:cursor-pointer [&>a]:hover:bg-secondary/90 [&>a]:py-1.5 text-sm [&>a]:border-b [&>a]:hover:border-l-tab [&>a]:border-l-primary [&>a]:border-l-4 [&>a]:border-white/10 [&>a]:[&>span]:text-lg [&>a]:flex [&>a]:gap-2 [&>a]:pl-3">
         <NavLink
@@ -50,6 +49,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
             { name: "Events", to: "/Socials/Events" },
             
           ]}
+          icon={<RiGlobalLine />}
         />
 
         <NavLink
@@ -64,7 +64,6 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
           {showSidebar && <p>Message</p>}
         </NavLink>
 
-        {/* dummy link */}
         <DropdownLink
           openMenu={openMenu}
           setOpenMenu={setOpenMenu}
@@ -77,6 +76,7 @@ export function Sidebar({ showSidebar, setShowSidebar }) {
             { name: "Clearance", to: "/Admission/Clearance" },
             { name: "Deferment", to: "/Admission/Deferment" },
           ]}
+          icon={<RiGovernmentFill />}
         />
 
         <NavLink
